@@ -7,6 +7,8 @@
 	import { goto } from '$app/navigation';
 	import type { PageProps } from './$types';
 
+	import Nav from '#lib/components/Nav.svelte';
+
 	let { data }: PageProps = $props();
 	let chartContainer: HTMLDivElement;
 	let chart: f3.Chart | undefined = $state();
@@ -48,6 +50,8 @@
 		// selectPerson(chart.getMainDatum().id);
 	});
 </script>
+
+<Nav {personId}/>
 
 <div
 	class="f3"

@@ -1,13 +1,16 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 
 	let copied: boolean = $state(false);
 	let timeout: ReturnType<typeof setTimeout>;
 
+	let { personId } = $props();
+
 	async function copyLink() {
+		const url = new URL(page.url.href);
+		url.searchParams.set('token', '1234');
 		try {
-			await navigator.clipboard.writeText(page.url.href);
+			await navigator.clipboard.writeText(url);
 			copied = true;
 			clearTimeout(timeout);
 			timeout = setTimeout(() => (copied = false), 2000);
@@ -18,7 +21,7 @@
 </script>
 
 <nav>
-	<a href={resolve('/')}>Home</a>
+	<a href={personId ? '/' + personId : '/'}>Home</a>
 	<button onclick={copyLink}>{copied ? 'Copied!' : 'Share'}</button>
 </nav>
 
