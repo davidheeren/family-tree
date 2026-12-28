@@ -18,7 +18,6 @@
 		if (personId === id) return;
 		const url = new URL(page.url.href);
 		url.searchParams.set('person', id);
-		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		void goto(url);
 	}
 

@@ -10,7 +10,7 @@
 		const url = new URL(page.url.href);
 		url.searchParams.set('token', '1234');
 		try {
-			await navigator.clipboard.writeText(url);
+			await navigator.clipboard.writeText(url.href);
 			copied = true;
 			clearTimeout(timeout);
 			timeout = setTimeout(() => (copied = false), 2000);
@@ -21,7 +21,7 @@
 </script>
 
 <nav>
-	<a href={personId ? '/' + personId : '/'}>Home</a>
+	<a href={personId ? '/?person=' + personId : '/'}>Home</a>
 	<button onclick={copyLink}>{copied ? 'Copied!' : 'Share'}</button>
 </nav>
 
