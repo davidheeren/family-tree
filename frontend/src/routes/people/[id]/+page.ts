@@ -10,6 +10,6 @@ export const load: PageLoad = async (event) => {
 	if (!res.ok) error(res.status, 'failed to load data');
 	const json = (await res.json()) as f3.Data;
 	const p = json.find((p) => p.id === event.params.id);
-	if (!p) error(404, 'no person found');
+	if (!p) error(404);
 	return { person: p };
 };

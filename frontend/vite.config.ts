@@ -13,6 +13,7 @@ export default defineConfig({
 			adapter: adapter({
 				pages: '../backend/build',
 				assets: '../backend/build',
+				fallback: '200.html',
 				strict: true
 			})
 		})
