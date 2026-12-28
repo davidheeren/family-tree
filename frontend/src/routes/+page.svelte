@@ -61,5 +61,15 @@
 	class="f3"
 	id="FamilyChart"
 	bind:this={chartContainer}
-	style="width:100%;height:900px;margin:auto;background-color:rgb(33,33,33);color:#fff;"
+	style="width:100%;height:900px;margin:auto;"
 ></div>
+
+<style>
+	:global(body) {
+		background-color: rgb(33, 33, 33);
+		color:#fff;
+	}
+	div.f3 :global(div.card-main .card-inner) {
+		outline-color: #e5a100;
+	}
+</style>
