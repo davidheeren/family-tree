@@ -25,13 +25,13 @@
 		if (!chart) return;
 		if (!personId) {
 			chart.updateMainId(data.tree[0].id);
-			chart.updateTree({ tree_position: 'main_to_middle' });
+			chart.updateTree();
 			return;
 		}
 		if (!data.tree.some((d) => d.id === personId)) return;
 		if (chart.getMainDatum().id === personId) return;
 		chart.updateMainId(personId);
-		chart.updateTree({ tree_position: 'main_to_middle' });
+		chart.updateTree();
 	});
 
 	onMount(() => {
@@ -61,7 +61,7 @@
 	class="f3"
 	id="FamilyChart"
 	bind:this={chartContainer}
-	style="width:100%;height:900px;margin:auto;"
+	style="width:100%;height:100dvh;margin:auto;"
 ></div>
 
 <style>
