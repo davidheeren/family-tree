@@ -167,7 +167,7 @@
 		}
 
 		.panel :global(.avatar) {
-			max-width: 150px;
+			max-width: 100px;
 		}
 	}
 </style>
