@@ -6,6 +6,7 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import type { PageProps } from './$types';
+	import Fuse from 'fuse.js';
 
 	import Nav from '#lib/components/Nav.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
@@ -19,6 +20,30 @@
 		return id && data.tree.some((d) => d.id === id) ? id : data.tree[0].id;
 	});
 	let person: f3.Datum = $derived(data.tree.find((p) => p.id === personId)!);
+
+	let fuse = $derived(
+		new Fuse(data.tree, {
+			keys: ['data.first name', 'data.last name'],
+			includeScore: true,
+			threshold: 0.3, // 0 = exact only, 1 = match anything
+			useTokenSearch: true, // match each word of the query separately: "novak ben"
+			tokenMatch: 'all' // every word must match something
+		})
+	);
+	let query = $state('');
+	let results = $derived(query ? fuse.search(query) : []);
+	let active = $state(0); // index into results of the highlighted row
+	let searchInput: HTMLInputElement;
+
+	function onSearchKey(e: KeyboardEvent) {
+		if (e.key === 'ArrowDown') active = Math.min(active + 1, results.length - 1);
+		else if (e.key === 'ArrowUp') active = Math.max(active - 1, 0);
+		else if (e.key === 'Enter' && results.length) {
+			selectPerson(results[active].item.id);
+			query = '';
+		} else return;
+		e.preventDefault();
+	}
 
 	function selectPerson(id: string) {
 		if (personId === id) return;
@@ -54,6 +79,15 @@
 	});
 </script>
 
+<svelte:window
+	onkeydown={(e: KeyboardEvent) => {
+		if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+			e.preventDefault();
+			searchInput.focus();
+		}
+	}}
+/>
+
 <div class="page">
 	<Nav {personId} />
 	<div class="layout">
@@ -63,6 +97,24 @@
 			<Avatar {person} />
 			<p>{lifeDates(person)}</p>
 			<a role="button" href="/people/{person.id}">Details</a>
+			<input
+				type="search"
+				placeholder="Search people"
+				bind:this={searchInput}
+				bind:value={query}
+				oninput={() => (active = 0)}
+				onkeydown={onSearchKey}
+			/>
+			<ul>
+				{#each results as { item }, n (item.id)}
+					<li class={{ active: n === active }}>
+						<a href="/?person={item.id}" onclick={() => (query = '')}>
+							{item.data['first name']}
+							{item.data['last name']}
+						</a>
+					</li>
+				{/each}
+			</ul>
 		</aside>
 	</div>
 </div>
@@ -83,6 +135,20 @@
 		background-color: var(--pico-card-background-color);
 		margin: 4px;
 		padding: 4px;
+	}
+
+	.panel input {
+		margin: 10px 0;
+	}
+
+	.panel li {
+		padding: 0;
+		margin: 0;
+	}
+
+	.panel li.active {
+		background-color: var(--pico-primary-focus);
+		border-radius: var(--pico-border-radius);
 	}
 
 	div.f3 :global(div.card-main .card-inner) {
