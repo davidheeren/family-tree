@@ -14,4 +14,7 @@
 <p>{lifeDates(person)}</p>
 
 <h1>Lorem ipsum dolor sit amet</h1>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+<p>
+	Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+	labore et dolore magna aliqua.
+</p>

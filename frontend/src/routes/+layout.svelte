@@ -1,6 +1,7 @@
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
+	import '@picocss/pico/css/pico.classless.min.css';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -13,8 +14,6 @@
 
 <style>
 	:global(body) {
-		background-color: rgb(33, 33, 33);
-		color: #fff;
 		margin: 0;
 	}
 </style>

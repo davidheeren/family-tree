@@ -80,13 +80,13 @@
 	}
 
 	.panel {
-		background-color: darkgray;
+		background-color: var(--pico-card-background-color);
 		margin: 4px;
 		padding: 4px;
 	}
 
 	div.f3 :global(div.card-main .card-inner) {
-		outline-color: #e5a100;
+		outline-color: var(--pico-primary);
 	}
 
 	@media (max-width: 768px) {
