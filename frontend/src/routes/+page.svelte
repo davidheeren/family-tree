@@ -164,17 +164,6 @@
 		.panel {
 			order: -1;
 			min-height: 200px;
-			display: grid;
-			grid-template-columns: 1fr auto; /* text | avatar */
-			/*column-gap: 1rem;*/
-			/*align-content: start;*/
-			justify-items: start; /* keep the Details button its natural width */
-		}
-
-		.panel input,
-		.panel ul {
-			grid-column: 1 / -1; /* search + results span both columns */
-			justify-self: stretch;
 		}
 
 		.panel :global(.avatar) {
