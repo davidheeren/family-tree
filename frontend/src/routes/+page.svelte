@@ -8,6 +8,8 @@
 	import type { PageProps } from './$types';
 
 	import Nav from '#lib/components/Nav.svelte';
+	import Avatar from '#lib/components/Avatar.svelte';
+	import { lifeDates } from '#lib/person.ts';
 
 	let { data }: PageProps = $props();
 	let chartContainer: HTMLDivElement;
@@ -58,18 +60,9 @@
 		<div class="f3" id="FamilyChart" bind:this={chartContainer}></div>
 		<aside class="panel">
 			<h1>{person.data['first name']} {person.data['last name']}</h1>
-			{#if person.data.avatar}
-				<img class="avatar" src={person.data.avatar} alt="" />
-			{:else}
-				<div class="avatar"></div>
-			{/if}
-			<p>
-				{#if person.data.death}
-					{person.data.birthday || '?'} – {person.data.death}
-				{:else if person.data.birthday}
-					Born {person.data.birthday}
-				{/if}
-			</p>
+			<Avatar {person} />
+			<p>{lifeDates(person)}</p>
+			<a href="/people/{person.id}">Details</a>
 		</aside>
 	</div>
 </div>
@@ -92,16 +85,6 @@
 		padding: 4px;
 	}
 
-	.avatar {
-		display: block;
-		width: 100%;
-		max-width: 200px;
-		aspect-ratio: 1;
-		object-fit: cover;
-		border-radius: 4px;
-		background-color: gray;
-	}
-
 	div.f3 :global(div.card-main .card-inner) {
 		outline-color: #e5a100;
 	}
@@ -117,7 +100,7 @@
 			min-height: 200px;
 		}
 
-		.avatar {
+		.panel :global(.avatar) {
 			max-width: 150px;
 		}
 	}
