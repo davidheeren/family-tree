@@ -23,7 +23,12 @@
 	}
 
 	$effect(() => {
-		if (!chart || !personId) return;
+		if (!chart) return;
+		if (!personId) {
+			chart.updateMainId(data.tree[0].id);
+			chart.updateTree({ tree_position: 'main_to_middle' });
+			return;
+		}
 		if (!data.tree.some((d) => d.id === personId)) return;
 		if (chart.getMainDatum().id === personId) return;
 		chart.updateMainId(personId);
@@ -51,7 +56,7 @@
 	});
 </script>
 
-<Nav {personId}/>
+<Nav {personId} />
 
 <div
 	class="f3"
