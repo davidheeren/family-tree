@@ -116,5 +116,9 @@
 			order: -1;
 			min-height: 200px;
 		}
+
+		.avatar {
+			max-width: 150px;
+		}
 	}
 </style>
