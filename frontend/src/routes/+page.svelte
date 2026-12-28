@@ -1,37 +1,51 @@
 <script lang="ts">
-	import { onMount } from "svelte";
-	import * as f3 from "family-chart"; // npm install family-chart@0.9.0 or yarn add family-chart@0.9.0
-	import "family-chart/styles/family-chart.css";
+	import { onMount } from 'svelte';
+	import * as f3 from 'family-chart';
+	import 'family-chart/styles/family-chart.css';
 
+	import { page } from '$app/state';
+	import { goto } from '$app/navigation';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 	let chartContainer: HTMLDivElement;
+	let chart: f3.Chart | undefined = $state();
+	let personId = $derived(page.url.searchParams.get('person'));
+
+	function selectPerson(id: string) {
+		if (personId === id) return;
+		const url = new URL(page.url.href);
+		url.searchParams.set('person', id);
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		void goto(url);
+	}
+
+	$effect(() => {
+		if (!chart || !personId) return;
+		if (!data.tree.some((d) => d.id === personId)) return;
+		if (chart.getMainDatum().id === personId) return;
+		chart.updateMainId(personId);
+		chart.updateTree({ tree_position: 'main_to_middle' });
+	});
 
 	onMount(() => {
-		if (!chartContainer) return;
-		fetch("https://donatso.github.io/family-chart-doc/data/data.json")
-			.then((res) => res.json() as Promise<f3.Data>)
-			.then((data) => create(data))
-			.catch((err) => console.error(err));
+		chart = f3
+			.createChart('#FamilyChart', data.tree)
+			.setTransitionTime(500)
+			.setAncestryDepth(2)
+			.setProgenyDepth(2)
+			.setShowSiblingsOfMain(true);
 
-		function create(data: f3.Data) {
-			const chart = f3
-				.createChart("#FamilyChart", data)
-				.setTransitionTime(500)
-				.setAncestryDepth(2)
-				.setProgenyDepth(2)
-				.setShowSiblingsOfMain(true);
+		chart
+			.setCardHtml()
+			.setCardDisplay([['first name', 'last name'], ['birthday']])
+			.setOnHoverPathToMain()
+			.setOnCardClick((_e: MouseEvent, d: f3.TreeDatum) => {
+				selectPerson(d.data.id);
+			});
 
-			chart
-				.setCardHtml()
-				.setCardDisplay([["first name", "last name"], ["birthday"]])
-				.setOnHoverPathToMain()
-				.setOnCardClick((_e: MouseEvent, d: f3.TreeDatum) => {
-					console.log(d.data.id);
-					chart.updateMainId(d.data.id);
-					chart.updateTree({});
-				});
-
-			chart.updateTree({ initial: true });
-		}
+		chart.updateTree({ initial: true });
+		// selectPerson(chart.getMainDatum().id);
 	});
 </script>
 

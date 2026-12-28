@@ -10,11 +10,11 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-      adapter: adapter({
-        pages: '../backend/build',
-        assets: '../backend/build',
-        strict: true,
-      })
+			adapter: adapter({
+				pages: '../backend/build',
+				assets: '../backend/build',
+				strict: true
+			})
 		})
 	]
 });
