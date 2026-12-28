@@ -8,13 +8,23 @@
 	let person = $derived(data.person);
 </script>
 
-<Nav personId={person.id} />
-<h1>{person.data['first name']} {person.data['last name']}</h1>
-<Avatar {person} />
-<p>{lifeDates(person)}</p>
+<div class="page">
+	<Nav personId={person.id} />
+	<div class="layout">
+		<h1>{person.data['first name']} {person.data['last name']}</h1>
+		<Avatar {person} />
+		<p>{lifeDates(person)}</p>
 
-<h1>Lorem ipsum dolor sit amet</h1>
-<p>
-	Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
-	labore et dolore magna aliqua.
-</p>
+		<h1>Lorem ipsum dolor sit amet</h1>
+		<p>
+			Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+			labore et dolore magna aliqua.
+		</p>
+	</div>
+</div>
+
+<style>
+	.layout {
+		padding: 20px;
+	}
+</style>
