@@ -12,7 +12,11 @@
 	let { data }: PageProps = $props();
 	let chartContainer: HTMLDivElement;
 	let chart: f3.Chart | undefined = $state();
-	let personId = $derived(page.url.searchParams.get('person'));
+	let personId = $derived.by(() => {
+		const id = page.url.searchParams.get('person');
+		return id && data.tree.some((d) => d.id === id) ? id : data.tree[0].id;
+	});
+	let person: f3.Datum = $derived(data.tree.find((p) => p.id === personId)!);
 
 	function selectPerson(id: string) {
 		if (personId === id) return;
@@ -22,14 +26,7 @@
 	}
 
 	$effect(() => {
-		if (!chart) return;
-		if (!personId) {
-			chart.updateMainId(data.tree[0].id);
-			chart.updateTree();
-			return;
-		}
-		if (!data.tree.some((d) => d.id === personId)) return;
-		if (chart.getMainDatum().id === personId) return;
+		if (!chart || chart.getMainDatum().id === personId) return;
 		chart.updateMainId(personId);
 		chart.updateTree();
 	});
@@ -50,8 +47,8 @@
 				selectPerson(d.data.id);
 			});
 
+		chart.updateMainId(personId);
 		chart.updateTree({ initial: true });
-		// selectPerson(chart.getMainDatum().id);
 	});
 </script>
 
@@ -59,7 +56,21 @@
 	<Nav {personId} />
 	<div class="layout">
 		<div class="f3" id="FamilyChart" bind:this={chartContainer}></div>
-		<aside class="panel">Panel</aside>
+		<aside class="panel">
+			<h1>{person.data['first name']} {person.data['last name']}</h1>
+			{#if person.data.avatar}
+				<img class="avatar" src={person.data.avatar} alt="" />
+			{:else}
+				<div class="avatar"></div>
+			{/if}
+			<p>
+				{#if person.data.death}
+					{person.data.birthday || '?'} – {person.data.death}
+				{:else if person.data.birthday}
+					Born {person.data.birthday}
+				{/if}
+			</p>
+		</aside>
 	</div>
 </div>
 
@@ -78,6 +89,17 @@
 	.panel {
 		background-color: darkgray;
 		margin: 4px;
+		padding: 4px;
+	}
+
+	.avatar {
+		display: block;
+		width: 100%;
+		max-width: 200px;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: 4px;
+		background-color: gray;
 	}
 
 	div.f3 :global(div.card-main .card-inner) {

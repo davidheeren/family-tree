@@ -1,0 +1,263 @@
+[
+  {
+    "id": "agnus-novak",
+    "data": {
+      "first name": "Agnus",
+      "last name": "Novak",
+      "birthday": "1970",
+      "death": "",
+      "gender": "M",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=agnus-novak"
+    },
+    "rels": {
+      "spouses": [
+        "andrea-kovac"
+      ],
+      "children": [
+        "ben-novak",
+        "becky-novak"
+      ],
+      "parents": [
+        "zen-novak",
+        "zebra-horvat"
+      ]
+    }
+  },
+  {
+    "id": "andrea-kovac",
+    "data": {
+      "first name": "Andrea",
+      "last name": "Kovac",
+      "birthday": "1972",
+      "death": "",
+      "gender": "F",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=andrea-kovac"
+    },
+    "rels": {
+      "spouses": [
+        "agnus-novak"
+      ],
+      "children": [
+        "ben-novak",
+        "becky-novak"
+      ],
+      "parents": [
+        "zadro-kovac",
+        "zadra-kovac"
+      ]
+    }
+  },
+  {
+    "id": "zen-novak",
+    "data": {
+      "first name": "Zen",
+      "last name": "Novak",
+      "birthday": "1942",
+      "death": "2011",
+      "gender": "M",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=zen-novak"
+    },
+    "rels": {
+      "children": [
+        "agnus-novak"
+      ],
+      "spouses": [
+        "zebra-horvat"
+      ]
+    }
+  },
+  {
+    "id": "zebra-horvat",
+    "data": {
+      "first name": "Zebra",
+      "last name": "Horvat",
+      "birthday": "1945",
+      "death": "",
+      "gender": "F",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=zebra-horvat"
+    },
+    "rels": {
+      "spouses": [
+        "zen-novak"
+      ],
+      "children": [
+        "agnus-novak"
+      ],
+      "parents": [
+        "yvo-horvat",
+        "yva-horvat"
+      ]
+    }
+  },
+  {
+    "id": "ben-novak",
+    "data": {
+      "first name": "Ben",
+      "last name": "Novak",
+      "birthday": "1995",
+      "death": "",
+      "gender": "M",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=ben-novak"
+    },
+    "rels": {
+      "spouses": [
+        "branka-petrovic"
+      ],
+      "children": [
+        "carlos-novak",
+        "carla-novak"
+      ],
+      "parents": [
+        "agnus-novak",
+        "andrea-kovac"
+      ]
+    }
+  },
+  {
+    "id": "becky-novak",
+    "data": {
+      "first name": "Becky",
+      "last name": "Novak",
+      "birthday": "1998",
+      "death": "",
+      "gender": "F",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=becky-novak"
+    },
+    "rels": {
+      "parents": [
+        "agnus-novak",
+        "andrea-kovac"
+      ]
+    }
+  },
+  {
+    "id": "carlos-novak",
+    "data": {
+      "first name": "Carlos",
+      "last name": "Novak",
+      "birthday": "2020",
+      "death": "",
+      "gender": "M",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=carlos-novak"
+    },
+    "rels": {
+      "parents": [
+        "ben-novak",
+        "branka-petrovic"
+      ]
+    }
+  },
+  {
+    "id": "branka-petrovic",
+    "data": {
+      "first name": "Branka",
+      "last name": "Petrovic",
+      "birthday": "1996",
+      "death": "",
+      "gender": "F",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=branka-petrovic"
+    },
+    "rels": {
+      "spouses": [
+        "ben-novak"
+      ],
+      "children": [
+        "carlos-novak",
+        "carla-novak"
+      ]
+    }
+  },
+  {
+    "id": "carla-novak",
+    "data": {
+      "first name": "Carla",
+      "last name": "Novak",
+      "birthday": "2023",
+      "death": "",
+      "gender": "F",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=carla-novak"
+    },
+    "rels": {
+      "parents": [
+        "ben-novak",
+        "branka-petrovic"
+      ]
+    }
+  },
+  {
+    "id": "yvo-horvat",
+    "data": {
+      "first name": "Yvo",
+      "last name": "Horvat",
+      "birthday": "1916",
+      "death": "1989",
+      "gender": "M",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=yvo-horvat"
+    },
+    "rels": {
+      "children": [
+        "zebra-horvat"
+      ],
+      "spouses": [
+        "yva-horvat"
+      ]
+    }
+  },
+  {
+    "id": "yva-horvat",
+    "data": {
+      "first name": "Yva",
+      "last name": "Horvat",
+      "birthday": "1919",
+      "death": "2004",
+      "gender": "F",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=yva-horvat"
+    },
+    "rels": {
+      "spouses": [
+        "yvo-horvat"
+      ],
+      "children": [
+        "zebra-horvat"
+      ]
+    }
+  },
+  {
+    "id": "zadro-kovac",
+    "data": {
+      "first name": "Zadro",
+      "last name": "Kovac",
+      "birthday": "1940",
+      "death": "2008",
+      "gender": "M",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=zadro-kovac"
+    },
+    "rels": {
+      "children": [
+        "andrea-kovac"
+      ],
+      "spouses": [
+        "zadra-kovac"
+      ]
+    }
+  },
+  {
+    "id": "zadra-kovac",
+    "data": {
+      "first name": "Zadra",
+      "last name": "Kovac",
+      "birthday": "1944",
+      "death": "2019",
+      "gender": "F",
+      "avatar": "https://api.dicebear.com/9.x/avataaars/svg?seed=zadra-kovac"
+    },
+    "rels": {
+      "spouses": [
+        "zadro-kovac"
+      ],
+      "children": [
+        "andrea-kovac"
+      ]
+    }
+  }
+]
