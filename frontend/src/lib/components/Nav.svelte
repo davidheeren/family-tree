@@ -26,7 +26,7 @@
 </script>
 
 <nav>
-	<a href={personId ? '/?person=' + personId : '/'}>Home</a>
+	<a role="button" href={personId ? '/?person=' + personId : '/'}>Home</a>
 	<button onclick={shareLink}>{copied ? 'Copied!' : 'Share'}</button>
 </nav>
 
@@ -38,8 +38,5 @@
 
 	button {
 		margin-left: auto;
-		--pico-form-element-spacing-vertical: 0.25rem;
-		--pico-form-element-spacing-horizontal: 0.75rem;
-		font-size: 0.875rem;
 	}
 </style>
