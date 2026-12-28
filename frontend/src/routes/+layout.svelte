@@ -15,5 +15,6 @@
 	:global(body) {
 		background-color: rgb(33, 33, 33);
 		color: #fff;
+		margin: 0;
 	}
 </style>

@@ -55,17 +55,44 @@
 	});
 </script>
 
-<Nav {personId} />
-
-<div
-	class="f3"
-	id="FamilyChart"
-	bind:this={chartContainer}
-	style="width:100%;height:100dvh;margin:auto;"
-></div>
+<div class="page">
+	<Nav {personId} />
+	<div class="layout">
+		<div class="f3" id="FamilyChart" bind:this={chartContainer}></div>
+		<aside class="panel">Panel</aside>
+	</div>
+</div>
 
 <style>
+	.page {
+		height: 100dvh;
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+	}
+
+	.panel {
+		background-color: darkgray;
+		margin: 4px;
+	}
+
 	div.f3 :global(div.card-main .card-inner) {
 		outline-color: #e5a100;
+	}
+
+	@media (max-width: 768px) {
+		.layout {
+			grid-template-columns: none;
+			grid-template-rows: auto minmax(0, 1fr);
+		}
+
+		.panel {
+			order: -1;
+			min-height: 200px;
+		}
 	}
 </style>

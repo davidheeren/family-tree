@@ -32,6 +32,7 @@
 
 <style>
 	nav {
+	    margin: 4px;
 		display: flex;
 	}
 
