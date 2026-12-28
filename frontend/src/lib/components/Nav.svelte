@@ -6,23 +6,28 @@
 
 	let { personId } = $props();
 
-	async function copyLink() {
+	async function shareLink() {
 		const url = new URL(page.url.href);
 		url.searchParams.set('token', '1234');
 		try {
-			await navigator.clipboard.writeText(url.href);
-			copied = true;
-			clearTimeout(timeout);
-			timeout = setTimeout(() => (copied = false), 2000);
+			if (typeof navigator.share === 'function') {
+				await navigator.share({ title: 'Family tree', url: url.href });
+			} else {
+				await navigator.clipboard.writeText(url.href);
+				copied = true;
+				clearTimeout(timeout);
+				timeout = setTimeout(() => (copied = false), 2000);
+			}
 		} catch (err) {
-			console.error('Failed to copy link', err);
+			if (err instanceof DOMException && err.name === 'AbortError') return; // user closed the sheet
+			console.error('Failed to share link', err);
 		}
 	}
 </script>
 
 <nav>
 	<a href={personId ? '/?person=' + personId : '/'}>Home</a>
-	<button onclick={copyLink}>{copied ? 'Copied!' : 'Share'}</button>
+	<button onclick={shareLink}>{copied ? 'Copied!' : 'Share'}</button>
 </nav>
 
 <style>
