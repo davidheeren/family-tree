@@ -32,8 +32,10 @@
 
 <style>
 	nav {
-		margin: 4px;
 		display: flex;
+		padding: 4px;
+		background-color: var(--pico-card-background-color);
+		border-bottom: 1px solid var(--pico-muted-border-color);
 	}
 
 	button {
