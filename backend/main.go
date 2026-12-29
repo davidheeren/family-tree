@@ -12,7 +12,8 @@ import (
 )
 
 type config struct {
-	logger         *slog.Logger
+	logger   *slog.Logger
+	dataPath string
 }
 
 func main() {
@@ -26,12 +27,18 @@ func main() {
 		log.Fatal("PORT environment variable must be set")
 	}
 
+	dataPath, ok := os.LookupEnv("DATA_PATH")
+	if !ok {
+		log.Fatal("DATA_PATH environment variable must be set")
+	}
+
 	logger := slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{
 		AddSource: true,
 	}))
 
 	cfg := &config{
-		logger: logger,
+		logger:   logger,
+		dataPath: dataPath,
 	}
 
 	tlsConfig := &tls.Config{
@@ -39,7 +46,7 @@ func main() {
 	}
 
 	srv := &http.Server{
-		Addr:         ":"+port,
+		Addr:         ":" + port,
 		Handler:      cfg.routes(),
 		ErrorLog:     slog.NewLogLogger(logger.Handler(), slog.LevelError),
 		TLSConfig:    tlsConfig,
