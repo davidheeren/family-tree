@@ -95,7 +95,7 @@
 		<aside class="panel">
 			<h1>{person.data['first name']} {person.data['last name']}</h1>
 			<Avatar {person} />
-			<p>{lifeDates(person)}</p>
+			<p>{lifeDates(person, true)}</p>
 			<a role="button" href="/people/{person.id}">Details</a>
 			<input
 				type="search"
