@@ -8,6 +8,7 @@ import (
 
 func (cfg *config) routes() http.Handler {
 	mux := http.NewServeMux()
+
 	dataFs := http.FileServer(http.Dir(cfg.dataPath))
 	mux.Handle("GET /data/", http.StripPrefix("/data", dataFs))
 	mux.HandleFunc("GET /api/people", cfg.handlerPeople)
@@ -21,6 +22,6 @@ func (cfg *config) routes() http.Handler {
 		}
 		buildFs.ServeHTTP(w, r)
 	})
-	// mux.HandleFunc("GET /{$}", cfg.handlerHome)
-	return mux
+
+	return cfg.requireToken(mux)
 }

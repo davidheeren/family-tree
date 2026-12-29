@@ -15,6 +15,7 @@ import (
 type config struct {
 	logger   *slog.Logger
 	dataPath string
+	token    string
 	people   []Person
 }
 
@@ -34,6 +35,11 @@ func main() {
 		log.Fatal("DATA_PATH environment variable must be set")
 	}
 
+	token, ok := os.LookupEnv("TOKEN")
+	if !ok || token == "" {
+		log.Fatal("TOKEN environment variable must be set")
+	}
+
 	logger := slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{
 		AddSource: true,
 	}))
@@ -41,6 +47,7 @@ func main() {
 	cfg := &config{
 		logger:   logger,
 		dataPath: dataPath,
+		token:    token,
 	}
 
 	cfg.people, err = cfg.loadPeople()

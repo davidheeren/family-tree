@@ -8,7 +8,9 @@
 
 	async function shareLink() {
 		const url = new URL(page.url.href);
-		url.searchParams.set('token', '1234');
+		// The token cookie is set by the Go server when someone opens a ?token= link.
+		const token = (await cookieStore.get('token'))?.value;
+		if (token) url.searchParams.set('token', token);
 		try {
 			if (typeof navigator.share === 'function') {
 				await navigator.share({ title: 'Family tree', url: url.href });
