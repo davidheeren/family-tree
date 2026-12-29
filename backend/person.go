@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -9,6 +10,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/yuin/goldmark"
 	"gopkg.in/yaml.v3"
 )
 
@@ -29,7 +31,7 @@ type PersonData struct {
 	Avatar   string   `yaml:"avatar"   json:"avatar,omitempty"`
 	Families []string `yaml:"families" json:"families,omitempty"`
 	Photos   []string `yaml:"photos"   json:"photos,omitempty"`
-	Bio      string   `yaml:"-"        json:"bio"` // Markdown after the header
+	Bio      string   `yaml:"-"        json:"bio"` // bio rendered from Markdown to HTML
 }
 
 type Rels struct {
@@ -53,7 +55,11 @@ func loadPerson(path string) (Person, error) {
 		return Person{}, fmt.Errorf("%s: %w", path, err)
 	}
 	p.ID = strings.TrimSuffix(filepath.Base(path), ".md")
-	p.Data.Bio = strings.TrimSpace(parts[2])
+	var bio bytes.Buffer
+	if err := goldmark.Convert([]byte(parts[2]), &bio); err != nil {
+		return Person{}, fmt.Errorf("%s: %w", path, err)
+	}
+	p.Data.Bio = bio.String()
 	return p, nil
 }
 

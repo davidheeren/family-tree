@@ -14,7 +14,9 @@
 		<h1>{person.data['first name']} {person.data['last name']}</h1>
 		<Avatar {person} />
 		<p>{lifeDates(person)}</p>
-		<p>{person.data.bio}</p>
+		<!-- Our own backend renders this from our own .md files. -->
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		<div>{@html person.data.bio}</div>
 	</div>
 </div>
 
