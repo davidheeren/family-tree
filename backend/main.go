@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"slices"
 	"time"
 
 	"github.com/joho/godotenv"
@@ -45,6 +46,15 @@ func main() {
 	cfg.people, err = cfg.loadPeople()
 	if err != nil {
 		log.Fatal(err)
+	}
+
+	// MAIN_PERSON is who the tree shows first (people[0]).
+	if id := os.Getenv("MAIN_PERSON"); id != "" {
+		i := slices.IndexFunc(cfg.people, func(p Person) bool { return p.ID == id })
+		if i == -1 {
+			log.Fatalf("MAIN_PERSON %q has no people/%s.md", id, id)
+		}
+		cfg.people[0], cfg.people[i] = cfg.people[i], cfg.people[0]
 	}
 
 	tlsConfig := &tls.Config{
