@@ -28,7 +28,7 @@ type PersonData struct {
 	Gender   string   `yaml:"gender"   json:"gender"`
 	Birthday string   `yaml:"birthday" json:"birthday"`
 	Death    string   `yaml:"death"    json:"death"`
-	Avatar   string   `yaml:"avatar"   json:"avatar,omitempty"`
+	Avatar   string   `yaml:"-"        json:"avatar,omitempty"` // from avatars/<id>.*
 	Families []string `yaml:"families" json:"families,omitempty"`
 	Photos   []string `yaml:"photos"   json:"photos,omitempty"`
 	Bio      string   `yaml:"-"        json:"bio"` // bio rendered from Markdown to HTML
@@ -75,7 +75,11 @@ func (cfg *config) loadPeople() ([]Person, error) {
 		if people[i], err = loadPerson(path); err != nil {
 			return nil, err
 		}
-		byID[people[i].ID] = &people[i]
+		p := &people[i]
+		if m, _ := filepath.Glob(filepath.Join(cfg.dataPath, "avatars", p.ID+".*")); len(m) > 0 {
+			p.Data.Avatar = "/data/avatars/" + filepath.Base(m[0])
+		}
+		byID[p.ID] = p
 	}
 
 	// Drop ids that have no file yet: family-chart breaks on them.
