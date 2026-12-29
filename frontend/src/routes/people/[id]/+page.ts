@@ -6,10 +6,9 @@ export const ssr = false;
 export const prerender = false;
 
 export const load: PageLoad = async (event) => {
-	const res = await event.fetch('/test-data.json');
+	// const res = await event.fetch('/test-data.json');
+	const res = await event.fetch('/api/people/' + event.params.id);
 	if (!res.ok) error(res.status, 'failed to load data');
-	const json = (await res.json()) as f3.Data;
-	const p = json.find((p) => p.id === event.params.id);
-	if (!p) error(404);
-	return { person: p };
+	const json = (await res.json()) as f3.Datum;
+	return { person: json };
 };

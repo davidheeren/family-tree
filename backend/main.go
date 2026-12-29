@@ -14,6 +14,7 @@ import (
 type config struct {
 	logger   *slog.Logger
 	dataPath string
+	people   []Person
 }
 
 func main() {
@@ -39,6 +40,11 @@ func main() {
 	cfg := &config{
 		logger:   logger,
 		dataPath: dataPath,
+	}
+
+	cfg.people, err = cfg.loadPeople()
+	if err != nil {
+		log.Fatal(err)
 	}
 
 	tlsConfig := &tls.Config{
