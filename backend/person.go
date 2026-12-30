@@ -22,24 +22,32 @@ type Person struct {
 }
 
 type PersonData struct {
-	First         string   `yaml:"first"     json:"first name"`
-	Middle        string   `yaml:"middle"    json:"middle name"`
-	Last          string   `yaml:"last"      json:"last name"`
-	Gender        string   `yaml:"gender"    json:"gender"`
-	Birthday      string   `yaml:"birthday"  json:"birthday"`
-	BirthdayPlace string   `yaml:"birthplace" json:"birthplace"`
-	Death         string   `yaml:"death"      json:"death"`
-	DeathPlace    string   `yaml:"deathplace" json:"deathplace"`
-	Avatar        string   `yaml:"-"          json:"avatar,omitempty"` // from avatars/<id>.*
-	Families      []string `yaml:"families"   json:"families,omitempty"`
-	Photos        []string `yaml:"photos"     json:"photos,omitempty"`
-	Bio           string   `yaml:"-"          json:"bio"` // bio rendered from Markdown to HTML
+	First         string     `yaml:"first"     json:"first name"`
+	Middle        string     `yaml:"middle"    json:"middle name"`
+	Last          string     `yaml:"last"      json:"last name"`
+	Gender        string     `yaml:"gender"    json:"gender"`
+	Birthday      string     `yaml:"birthday"  json:"birthday"`
+	BirthdayPlace string     `yaml:"birthplace" json:"birthplace"`
+	Death         string     `yaml:"death"      json:"death"`
+	DeathPlace    string     `yaml:"deathplace" json:"deathplace"`
+	Avatar        string     `yaml:"-"          json:"avatar,omitempty"` // from avatars/<id>.*
+	Families      []string   `yaml:"families"   json:"families,omitempty"`
+	Photos        []string   `yaml:"photos"     json:"photos,omitempty"`
+	Marriages     []Marriage `yaml:"marriages" json:"marriages,omitempty"`
+	Bio           string     `yaml:"-"          json:"bio"` // bio rendered from Markdown to HTML
 }
 
 type Rels struct {
 	Parents  []string `yaml:"parents" json:"parents,omitempty"`
-	Spouses  []string `yaml:"spouses" json:"spouses,omitempty"`
+	Spouses  []string `yaml:"-"       json:"spouses,omitempty"`  // worked out from marriages
 	Children []string `yaml:"-"       json:"children,omitempty"` // worked out in loadPeople
+}
+
+type Marriage struct {
+	Spouse string `yaml:"spouse" json:"spouse"`
+	Name   string `yaml:"-"      json:"name"` // spouse's name, filled in by loadPeople
+	Date   string `yaml:"date"   json:"date,omitempty"`
+	Place  string `yaml:"place"  json:"place,omitempty"`
 }
 
 // loadPerson reads "---\n<yaml header>\n---\n<markdown bio>".
@@ -101,15 +109,30 @@ func (cfg *config) loadPeople() ([]Person, error) {
 			cfg.logger.Warn("gender must be M or F", "person", p.ID, "gender", p.Data.Gender)
 		}
 		p.Rels.Parents = known(p, "parent", p.Rels.Parents)
-		p.Rels.Spouses = known(p, "spouse", p.Rels.Spouses)
+		p.Data.Marriages = slices.DeleteFunc(p.Data.Marriages, func(m Marriage) bool {
+			if byID[m.Spouse] == nil {
+				cfg.logger.Warn("unknown id", "person", p.ID, "spouse", m.Spouse)
+				return true
+			}
+			return false
+		})
 
 		for _, id := range p.Rels.Parents {
 			parent := byID[id]
 			parent.Rels.Children = append(parent.Rels.Children, p.ID)
 		}
-		// Spouses go both ways, so only one of the two files has to list it.
-		for _, id := range p.Rels.Spouses {
-			spouse := byID[id]
+		// Marriages go both ways, so only one of the two files has to list it.
+		for j := range p.Data.Marriages {
+			m := &p.Data.Marriages[j]
+			spouse := byID[m.Spouse]
+			m.Name = spouse.Data.First + " " + spouse.Data.Last
+			if !slices.Contains(p.Rels.Spouses, m.Spouse) {
+				p.Rels.Spouses = append(p.Rels.Spouses, m.Spouse)
+			}
+			if !slices.ContainsFunc(spouse.Data.Marriages, func(o Marriage) bool { return o.Spouse == p.ID }) {
+				name := p.Data.First + " " + p.Data.Last
+				spouse.Data.Marriages = append(spouse.Data.Marriages, Marriage{Spouse: p.ID, Name: name, Date: m.Date, Place: m.Place})
+			}
 			if !slices.Contains(spouse.Rels.Spouses, p.ID) {
 				spouse.Rels.Spouses = append(spouse.Rels.Spouses, p.ID)
 			}

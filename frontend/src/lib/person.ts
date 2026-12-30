@@ -1,7 +1,7 @@
 import type * as f3 from 'family-chart';
 
 /** "2004-01-07" → "Jan 7, 2004". Partial dates ("1902", "1902-03") are shown as written. */
-const formatDate = (d: string) =>
+export const formatDate = (d: string) =>
 	d.length === 10
 		? new Date(d).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 		: d;

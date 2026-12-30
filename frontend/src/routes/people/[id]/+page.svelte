@@ -1,11 +1,19 @@
 <script lang="ts">
 	import Nav from '#lib/components/Nav.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
-	import { lifeDates } from '#lib/person.ts';
+	import { formatDate, lifeDates } from '#lib/person.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	let person = $derived(data.person);
+	let marriages = $derived(
+		(person.data.marriages ?? []) as {
+			spouse: string;
+			name: string;
+			date?: string;
+			place?: string;
+		}[]
+	);
 </script>
 
 <div class="page">
@@ -17,9 +25,18 @@
 				.join(' ')}
 		</h1>
 		<Avatar {person} />
-		<p>{lifeDates(person)}</p>
-		{#if person.data.birthplace}<p>Born in {person.data.birthplace}</p>{/if}
-		{#if person.data.deathplace}<p>Died in {person.data.deathplace}</p>{/if}
+		<div class="facts">
+			<p>{lifeDates(person)}</p>
+			{#if person.data.birthplace}<p>Born in {person.data.birthplace}</p>{/if}
+			{#if person.data.deathplace}<p>Died in {person.data.deathplace}</p>{/if}
+			{#each marriages as m (m.spouse)}
+				<p>
+					Married <a href="/people/{m.spouse}">{m.name}</a>
+					{#if m.date}on {formatDate(m.date)}{/if}
+					{#if m.place}in {m.place}{/if}
+				</p>
+			{/each}
+		</div>
 		<h1>Biography</h1>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		<div>{@html person.data.bio}</div>
@@ -29,5 +46,13 @@
 <style>
 	.layout {
 		padding: 20px;
+	}
+
+	.facts {
+		margin: 1rem 0 2rem;
+	}
+
+	.facts p {
+		margin: 0 0 0.25rem;
 	}
 </style>
