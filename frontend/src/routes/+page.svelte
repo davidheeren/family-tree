@@ -65,6 +65,12 @@
 			.setAncestryDepth(2)
 			.setProgenyDepth(2)
 			.setShowSiblingsOfMain(true)
+			// Oldest first, so siblings keep their places whoever is main.
+			.setSortChildrenFunction(
+				(a, b) =>
+					String(a.data.birthday || '9999').localeCompare(String(b.data.birthday || '9999')) ||
+					a.id.localeCompare(b.id)
+			)
 			.setSingleParentEmptyCard(false);
 
 		chart
