@@ -14,6 +14,7 @@
 			place?: string;
 		}[]
 	);
+	let photos = $derived((person.data.photos ?? []) as string[]);
 </script>
 
 <div class="page">
@@ -40,6 +41,14 @@
 		<h1>Biography</h1>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		<div>{@html person.data.bio}</div>
+		{#if photos.length}
+			<h1>Photos</h1>
+			<div class="photos">
+				{#each photos as src (src)}
+					<a href={encodeURI(src)} target="_blank"><img src={encodeURI(src)} alt="" /></a>
+				{/each}
+			</div>
+		{/if}
 	</div>
 </div>
 
@@ -54,5 +63,19 @@
 
 	.facts p {
 		margin: 0 0 0.25rem;
+	}
+
+	.photos {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+		gap: 0.5rem;
+	}
+
+	.photos img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: 4px;
 	}
 </style>
