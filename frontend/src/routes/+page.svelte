@@ -75,7 +75,10 @@
 
 		chart
 			.setCardHtml()
-			.setCardDisplay([['first name', 'last name'], ['birthday']])
+			.setCardDisplay([
+				['first name', 'last name'],
+				(d: f3.Datum) => String(d.data.birthday ?? '').slice(0, 4)
+			])
 			.setMiniTree(true) // tree icon on cards with relatives not shown
 			.setOnHoverPathToMain()
 			.setOnCardClick((_e: MouseEvent, d: f3.TreeDatum) => {
