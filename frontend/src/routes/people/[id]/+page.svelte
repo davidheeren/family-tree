@@ -71,6 +71,12 @@
 		gap: 0.5rem;
 	}
 
+	@media (min-width: 1024px) {
+		.photos {
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		}
+	}
+
 	.photos img {
 		display: block;
 		width: 100%;
