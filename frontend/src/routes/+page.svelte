@@ -64,7 +64,8 @@
 			.setTransitionTime(500)
 			.setAncestryDepth(2)
 			.setProgenyDepth(2)
-			.setShowSiblingsOfMain(true);
+			.setShowSiblingsOfMain(true)
+			.setSingleParentEmptyCard(false);
 
 		chart
 			.setCardHtml()
