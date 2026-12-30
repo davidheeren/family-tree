@@ -11,7 +11,11 @@
 <div class="page">
 	<Nav personId={person.id} />
 	<div class="layout">
-		<h1>{person.data['first name']} {person.data['middle name']} {person.data['last name']}</h1>
+		<h1>
+			{[person.data['first name'], person.data['middle name'], person.data['last name']]
+				.filter(Boolean)
+				.join(' ')}
+		</h1>
 		<Avatar {person} />
 		<p>{lifeDates(person)}</p>
 		{#if person.data.birthplace}<p>Born in {person.data.birthplace}</p>{/if}
