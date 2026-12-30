@@ -11,10 +11,10 @@
 <div class="page">
 	<Nav personId={person.id} />
 	<div class="layout">
-		<h1>{person.data['first name']} {person.data['last name']}</h1>
+		<h1>{person.data['first name']} {person.data['middle name']} {person.data['last name']}</h1>
 		<Avatar {person} />
 		<p>{lifeDates(person)}</p>
-		<!-- Our own backend renders this from our own .md files. -->
+		<h1>Biography</h1>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		<div>{@html person.data.bio}</div>
 	</div>
