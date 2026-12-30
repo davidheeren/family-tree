@@ -69,7 +69,8 @@ func loadPerson(path string) (Person, error) {
 	if err := goldmark.Convert([]byte(parts[2]), &bio); err != nil {
 		return Person{}, fmt.Errorf("%s: %w", path, err)
 	}
-	p.Data.Bio = bio.String()
+	// Open bio links in a new tab.
+	p.Data.Bio = strings.ReplaceAll(bio.String(), "<a href=", `<a target="_blank" href=`)
 	return p, nil
 }
 
