@@ -76,6 +76,7 @@
 		chart
 			.setCardHtml()
 			.setCardDisplay([['first name', 'last name'], ['birthday']])
+			.setMiniTree(true) // tree icon on cards with relatives not shown
 			.setOnHoverPathToMain()
 			.setOnCardClick((_e: MouseEvent, d: f3.TreeDatum) => {
 				selectPerson(d.data.id);
