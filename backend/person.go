@@ -22,16 +22,18 @@ type Person struct {
 }
 
 type PersonData struct {
-	First    string   `yaml:"first"    json:"first name"`
-	Middle   string   `yaml:"middle"   json:"middle name"`
-	Last     string   `yaml:"last"     json:"last name"`
-	Gender   string   `yaml:"gender"   json:"gender"`
-	Birthday string   `yaml:"birthday" json:"birthday"`
-	Death    string   `yaml:"death"    json:"death"`
-	Avatar   string   `yaml:"-"        json:"avatar,omitempty"` // from avatars/<id>.*
-	Families []string `yaml:"families" json:"families,omitempty"`
-	Photos   []string `yaml:"photos"   json:"photos,omitempty"`
-	Bio      string   `yaml:"-"        json:"bio"` // bio rendered from Markdown to HTML
+	First         string   `yaml:"first"     json:"first name"`
+	Middle        string   `yaml:"middle"    json:"middle name"`
+	Last          string   `yaml:"last"      json:"last name"`
+	Gender        string   `yaml:"gender"    json:"gender"`
+	Birthday      string   `yaml:"birthday"  json:"birthday"`
+	BirthdayPlace string   `yaml:"birthplace" json:"birthplace"`
+	Death         string   `yaml:"death"      json:"death"`
+	DeathPlace    string   `yaml:"deathplace" json:"deathplace"`
+	Avatar        string   `yaml:"-"          json:"avatar,omitempty"` // from avatars/<id>.*
+	Families      []string `yaml:"families"   json:"families,omitempty"`
+	Photos        []string `yaml:"photos"     json:"photos,omitempty"`
+	Bio           string   `yaml:"-"          json:"bio"` // bio rendered from Markdown to HTML
 }
 
 type Rels struct {
