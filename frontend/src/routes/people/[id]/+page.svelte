@@ -45,7 +45,7 @@
 			<h1>Photos</h1>
 			<div class="photos">
 				{#each photos as src (src)}
-					<a href={encodeURI(src)} target="_blank"><img src={encodeURI(src)} alt="" /></a>
+					<a href={encodeURI(src)} target="_blank"><img src={encodeURI(src)} loading="lazy" decoding="async" alt="" /></a>
 				{/each}
 			</div>
 		{/if}
