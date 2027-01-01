@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Nav from '#lib/components/Nav.svelte';
 	import Avatar from '#lib/components/Avatar.svelte';
-	import { formatDate, lifeDates } from '#lib/person.ts';
+	import { formatDate, lifeDates, thumbURL } from '#lib/person.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -45,7 +45,9 @@
 			<h1>Photos</h1>
 			<div class="photos">
 				{#each photos as src (src)}
-					<a href={encodeURI(src)} target="_blank"><img src={encodeURI(src)} loading="lazy" decoding="async" alt="" /></a>
+					<a href={encodeURI(src)} target="_blank">
+						<img src={encodeURI(thumbURL(src))} loading="lazy" decoding="async" alt="" />
+					</a>
 				{/each}
 			</div>
 		{/if}

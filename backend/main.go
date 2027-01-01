@@ -13,10 +13,11 @@ import (
 )
 
 type config struct {
-	logger   *slog.Logger
-	dataPath string
-	token    string
-	people   []Person
+	logger    *slog.Logger
+	dataPath  string
+	token     string
+	people    []Person
+	thumbPath string
 }
 
 func main() {
@@ -63,6 +64,12 @@ func main() {
 		}
 		cfg.people[0], cfg.people[i] = cfg.people[i], cfg.people[0]
 	}
+
+	cfg.thumbPath, err = thumbDir()
+	if err != nil {
+		log.Fatal(err)
+	}
+	cfg.generateThumbs()
 
 	tlsConfig := &tls.Config{
 		MinVersion: tls.VersionTLS13,

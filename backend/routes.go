@@ -11,6 +11,8 @@ func (cfg *config) routes() http.Handler {
 
 	dataFs := http.FileServer(http.Dir(cfg.dataPath))
 	mux.Handle("GET /data/", http.StripPrefix("/data", dataFs))
+	thumbFs := http.FileServer(http.Dir(cfg.thumbPath))
+	mux.Handle("GET /thumbs/", http.StripPrefix("/thumbs", thumbFs))
 	mux.HandleFunc("GET /api/people", cfg.handlerPeople)
 	mux.HandleFunc("GET /api/people/{id}", cfg.handlerPerson)
 

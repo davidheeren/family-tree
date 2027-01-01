@@ -6,6 +6,9 @@ export const formatDate = (d: string) =>
 		? new Date(d).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 		: d;
 
+/** "/data/a/b.png" → "/thumbs/a/b.jpg", the thumbnail the backend makes (backend/thumbs.go). */
+export const thumbURL = (src: string) => src.replace(/^\/data\/(.*)\.\w+$/, '/thumbs/$1.jpg');
+
 /** "Born 1970" for living people, "1916 – 1989" for people who have died.
  *  Full dates are written out ("Jan 7, 2004"); yearsOnly cuts them down to the year. */
 export function lifeDates(person: f3.Datum, yearsOnly = false): string {
